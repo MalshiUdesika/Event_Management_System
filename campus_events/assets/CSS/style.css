@@ -1,0 +1,669 @@
+/**
+ * Campus Event Management System
+ * Custom Stylesheet with Purple Theme
+ * File: assets/css/style.css
+ * Location: C:\xampp\htdocs\campus_events\assets\css\style.css
+ * 
+ * Color Palette:
+ * #10002b - Deep Purple (Darkest)
+ * #240046 - Dark Purple
+ * #3c096c - Purple
+ * #5a189a - Medium Purple
+ * #7b2cbf - Bright Purple
+ * #9d4edd - Light Purple
+ * #c77dff - Lighter Purple
+ * #e0aaff - Lightest Purple
+ */
+
+:root {
+    /* Purple Color Palette */
+    --color-deepest: #10002b;
+    --color-dark: #240046;
+    --color-primary: #5a189a;
+    --color-medium: #7b2cbf;
+    --color-bright: #9d4edd;
+    --color-light: #c77dff;
+    --color-lighter: #e0aaff;
+    
+    /* Functional Colors */
+    --primary-color: #5a189a;
+    --secondary-color: #7b2cbf;
+    --accent-color: #9d4edd;
+    --success-color: #10b981;
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --info-color: #3b82f6;
+    --dark-color: #10002b;
+    --light-color: #f8fafc;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, #5a189a 0%, #7b2cbf 100%);
+    --gradient-secondary: linear-gradient(135deg, #3c096c 0%, #5a189a 100%);
+    --gradient-accent: linear-gradient(135deg, #7b2cbf 0%, #9d4edd 100%);
+    --gradient-light: linear-gradient(135deg, #9d4edd 0%, #c77dff 100%);
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 4px rgba(90, 24, 154, 0.1);
+    --shadow-md: 0 4px 6px rgba(90, 24, 154, 0.15);
+    --shadow-lg: 0 10px 25px rgba(90, 24, 154, 0.2);
+    --shadow-xl: 0 20px 40px rgba(90, 24, 154, 0.25);
+}
+
+/* ========================================
+   Global Styles
+   ======================================== */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #240046 0%, #5a189a 100%);
+    min-height: 100vh;
+    color: #333;
+    padding-bottom: 80px;
+}
+
+/* ========================================
+   Navigation Bar
+   ======================================== */
+
+.navbar {
+    background: white !important;
+    box-shadow: var(--shadow-md);
+    border-bottom: 3px solid var(--color-primary);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: var(--color-primary) !important;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.navbar-brand:hover {
+    color: var(--color-medium) !important;
+    transform: scale(1.05);
+}
+
+.navbar-brand i {
+    margin-right: 8px;
+    color: var(--color-bright);
+}
+
+.nav-link {
+    color: #64748b !important;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 0.5rem 1rem !important;
+}
+
+.nav-link:hover {
+    color: var(--color-primary) !important;
+}
+
+.nav-link.active {
+    color: var(--color-primary) !important;
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 3px;
+    background: var(--gradient-primary);
+    border-radius: 2px;
+}
+
+/* ========================================
+   Buttons
+   ======================================== */
+
+.btn-primary {
+    background: var(--gradient-primary);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 28px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+    background: var(--gradient-secondary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-outline-primary {
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+    border-radius: 12px;
+    padding: 10px 26px;
+    font-weight: 600;
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background: var(--gradient-primary);
+    border-color: var(--color-primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+    background: var(--gradient-accent);
+    border: none;
+    border-radius: 12px;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #10b981, #059669);
+    border: none;
+    border-radius: 12px;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    border: none;
+    border-radius: 12px;
+}
+
+.btn-info {
+    background: linear-gradient(135deg, #c77dff, #9d4edd);
+    border: none;
+    border-radius: 12px;
+}
+
+/* Button sizes */
+.btn-sm {
+    padding: 6px 16px;
+    font-size: 0.875rem;
+}
+
+.btn-lg {
+    padding: 14px 32px;
+    font-size: 1.1rem;
+}
+
+/* ========================================
+   Cards
+   ======================================== */
+
+.card {
+    border: none;
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    transition: all 0.3s ease;
+    background: white;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+}
+
+.card-header {
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+    padding: 20px;
+    font-weight: 600;
+}
+
+.card-body {
+    padding: 25px;
+}
+
+/* Event Cards */
+.event-card {
+    border-left: 5px solid var(--color-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+.event-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--gradient-primary);
+    transition: width 0.3s ease;
+}
+
+.event-card:hover::before {
+    width: 100%;
+    opacity: 0.05;
+}
+
+/* ========================================
+   Statistics Cards
+   ======================================== */
+
+.stat-card {
+    background: var(--gradient-primary);
+    color: white;
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-lg);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    transition: all 0.5s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: var(--shadow-xl);
+}
+
+.stat-card:hover::before {
+    top: -25%;
+    right: -25%;
+}
+
+.stat-card h3 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.stat-card p {
+    margin: 10px 0 0 0;
+    opacity: 0.95;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.stat-card i {
+    margin-right: 8px;
+}
+
+/* Stat card variations */
+.stat-card.stat-success {
+    background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.stat-card.stat-info {
+    background: linear-gradient(135deg, #9d4edd, #c77dff);
+}
+
+.stat-card.stat-warning {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.stat-card.stat-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+/* ========================================
+   Badges
+   ======================================== */
+
+.badge {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.badge.bg-primary {
+    background: var(--gradient-primary) !important;
+}
+
+.badge.bg-info {
+    background: var(--gradient-light) !important;
+}
+
+/* ========================================
+   Forms
+   ======================================== */
+
+.form-control, .form-select {
+    border-radius: 12px;
+    border: 2px solid #e2e8f0;
+    padding: 12px 20px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 0.25rem rgba(90, 24, 154, 0.15);
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--color-dark);
+    margin-bottom: 8px;
+}
+
+/* ========================================
+   Tables
+   ======================================== */
+
+.table {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.table thead {
+    background: var(--gradient-primary);
+    color: white;
+}
+
+.table thead th {
+    border: none;
+    padding: 15px;
+    font-weight: 600;
+}
+
+.table tbody tr {
+    transition: all 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background: var(--color-lighter);
+    transform: scale(1.01);
+}
+
+.table tbody td {
+    padding: 15px;
+    vertical-align: middle;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* ========================================
+   Page Header
+   ======================================== */
+
+.page-header {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow-md);
+    border-left: 5px solid var(--color-primary);
+}
+
+.page-header h1 {
+    margin: 0;
+    color: var(--color-dark);
+    font-weight: 700;
+}
+
+.page-header h1 i {
+    color: var(--color-bright);
+    margin-right: 12px;
+}
+
+/* ========================================
+   Event Details
+   ======================================== */
+
+.event-detail {
+    display: flex;
+    align-items: center;
+    margin: 12px 0;
+    color: #64748b;
+    padding: 8px 0;
+}
+
+.event-detail i {
+    margin-right: 12px;
+    color: var(--color-primary);
+    width: 20px;
+    font-size: 1.1rem;
+}
+
+/* ========================================
+   Alerts
+   ======================================== */
+
+.alert {
+    border-radius: 15px;
+    border: none;
+    padding: 18px 24px;
+    box-shadow: var(--shadow-sm);
+}
+
+.alert-success {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1));
+    border-left: 4px solid #10b981;
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.1));
+    border-left: 4px solid #ef4444;
+}
+
+.alert-info {
+    background: linear-gradient(135deg, rgba(157, 78, 221, 0.1), rgba(199, 125, 255, 0.1));
+    border-left: 4px solid var(--color-bright);
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(217, 119, 6, 0.1));
+    border-left: 4px solid #f59e0b;
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+
+footer {
+    background: white;
+    padding: 25px 0;
+    text-align: center;
+    box-shadow: 0 -2px 10px rgba(90, 24, 154, 0.1);
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    border-top: 3px solid var(--color-primary);
+}
+
+/* ========================================
+   Dropdown Menu
+   ======================================== */
+
+.dropdown-menu {
+    border-radius: 15px;
+    border: none;
+    box-shadow: var(--shadow-lg);
+    padding: 10px;
+}
+
+.dropdown-item {
+    border-radius: 10px;
+    padding: 10px 15px;
+    transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background: var(--gradient-light);
+    color: white;
+}
+
+/* ========================================
+   Login Page
+   ======================================== */
+
+.login-card {
+    background: white;
+    border-radius: 25px;
+    padding: 50px;
+    box-shadow: var(--shadow-xl);
+}
+
+.logo-icon {
+    width: 90px;
+    height: 90px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    color: white;
+    font-size: 2.5rem;
+    box-shadow: var(--shadow-lg);
+}
+
+.demo-credentials {
+    background: linear-gradient(135deg, var(--color-lighter), #f8fafc);
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 25px;
+    font-size: 0.9rem;
+    border: 2px solid var(--color-light);
+}
+
+/* ========================================
+   Animations
+   ======================================== */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+/* ========================================
+   Scrollbar
+   ======================================== */
+
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gradient-primary);
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gradient-secondary);
+}
+
+/* ========================================
+   Utilities
+   ======================================== */
+
+.text-primary {
+    color: var(--color-primary) !important;
+}
+
+.bg-primary {
+    background: var(--gradient-primary) !important;
+}
+
+.border-primary {
+    border-color: var(--color-primary) !important;
+}
+
+.gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+
+@media (max-width: 768px) {
+    .page-header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .stat-card h3 {
+        font-size: 2rem;
+    }
+    
+    .stat-card {
+        padding: 20px;
+    }
+    
+    .card-body {
+        padding: 15px;
+    }
+    
+    .login-card {
+        padding: 30px;
+    }
+    
+    .logo-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 2rem;
+    }
+}
+
+/* ========================================
+   Print Styles
+   ======================================== */
+
+@media print {
+    body {
+        background: white;
+    }
+    
+    .navbar, .btn, footer, .dropdown {
+        display: none !important;
+    }
+    
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+    
+    .page-header {
+        border: none !important;
+        box-shadow: none !important;
+    }
+}
